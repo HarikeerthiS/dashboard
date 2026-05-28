@@ -1,0 +1,76 @@
+<div class="page">
+  <div class="top-bar">
+    <div>
+      <h2>Logged In Page</h2>
+      <p *ngIf="user">User: <strong>{{ user.userId }}</strong> ({{ user.role }})</p>
+    </div>
+    <button (click)="logout()">Logout</button>
+  </div>
+
+  <div class="delay-control">
+    <label>Dashboard API delay (ms):</label>
+    <input [(ngModel)]="delayMs" type="number" min="0" />
+    <button (click)="loadAll()">Reload with delay</button>
+  </div>
+
+  <p class="info" *ngIf="infoMessage">{{ infoMessage }}</p>
+  <p class="error" *ngIf="error">{{ error }}</p>
+
+  <section class="card">
+    <h3>Access Records</h3>
+    <p *ngIf="loadingRecords">Loading records asynchronously...</p>
+    <table *ngIf="!loadingRecords && records.length">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Module</th>
+          <th>Action</th>
+          <th>Access Level</th>
+          <th>Owner</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let record of records">
+          <td>{{ record.id }}</td>
+          <td>{{ record.module }}</td>
+          <td>{{ record.action }}</td>
+          <td>{{ record.accessLevel }}</td>
+          <td>{{ record.owner }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card" *ngIf="isAdmin">
+    <h3>Admin User Management</h3>
+    <div class="form-row">
+      <input [(ngModel)]="newUserId" placeholder="New user ID" />
+      <input [(ngModel)]="newPassword" placeholder="New user password" type="password" />
+      <select [(ngModel)]="newRole">
+        <option value="General User">General User</option>
+        <option value="Admin">Admin</option>
+      </select>
+      <button (click)="addUser()" [disabled]="!newUserId || !newPassword">Add User</button>
+    </div>
+
+    <p *ngIf="loadingUsers">Loading users asynchronously...</p>
+    <table *ngIf="!loadingUsers && users.length">
+      <thead>
+        <tr>
+          <th>User ID</th>
+          <th>Role</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let appUser of users">
+          <td>{{ appUser.userId }}</td>
+          <td>{{ appUser.role }}</td>
+          <td>
+            <button class="danger" (click)="deleteUser(appUser._id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+</div>

@@ -1,0 +1,58 @@
+.card {
+  max-width: 420px;
+  margin: 64px auto;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+  display: grid;
+  gap: 10px;
+}
+
+.hint {
+  margin-top: 0;
+  font-size: 13px;
+  color: #4b5563;
+}
+
+label {
+  font-weight: 600;
+  color: var(--heading);
+}
+
+input,
+select {
+  border: 1px solid var(--input-border);
+  border-radius: 8px;
+  padding: 10px;
+  background: var(--input-bg);
+  color: var(--input-text);
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #d946ef;
+  outline-offset: 1px;
+}
+
+button {
+  background: var(--button-bg);
+  color: #fff;
+  border: 0;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  color: var(--error-text);
+  margin: 0;
+  font-weight: 600;
+}

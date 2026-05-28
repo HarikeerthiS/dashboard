@@ -1,0 +1,109 @@
+.page {
+  max-width: 1000px;
+  margin: 24px auto;
+  display: grid;
+  gap: 16px;
+  padding: 0 12px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.top-bar h2 {
+  color: var(--heading);
+  margin-bottom: 4px;
+}
+
+.delay-control {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+.card h3 {
+  color: var(--heading);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--table-bg);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th,
+td {
+  border: 1px solid var(--card-border);
+  padding: 8px;
+  text-align: left;
+  color: var(--input-text);
+}
+
+th {
+  background: var(--table-head-bg);
+  color: var(--heading);
+}
+
+.form-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+input,
+select,
+button {
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid var(--input-border);
+}
+
+input,
+select {
+  background: var(--input-bg);
+  color: var(--input-text);
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #d946ef;
+  outline-offset: 1px;
+}
+
+button {
+  background: var(--button-bg);
+  color: #fff;
+  border: 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.danger {
+  background: var(--danger-bg);
+}
+
+.error {
+  color: var(--error-text);
+  font-weight: 600;
+}
+
+.info {
+  color: var(--info-text);
+  font-weight: 600;
+}

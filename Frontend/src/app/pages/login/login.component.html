@@ -1,0 +1,22 @@
+<div class="card">
+  <h2>Dashboard Login</h2>
+
+  <label>User ID</label>
+  <input [(ngModel)]="userId" placeholder="Enter user ID" />
+
+  <label>Password</label>
+  <input [(ngModel)]="password" type="password" placeholder="Enter password" />
+
+  <label>Role</label>
+  <select [(ngModel)]="role">
+    <option value="">Auto detect from user profile</option>
+    <option value="General User">General User</option>
+    <option value="Admin">Admin</option>
+  </select>
+
+  <button (click)="submit()" [disabled]="loading || !userId || !password">
+    {{ loading ? 'Signing in...' : 'Login' }}
+  </button>
+
+  <p class="error" *ngIf="error">{{ error }}</p>
+</div>
